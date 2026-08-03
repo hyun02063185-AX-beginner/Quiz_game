@@ -36,7 +36,7 @@ class QuizGame:
             elif choice == 2:
                 print("준비 중입니다")
             elif choice == 3:
-                print("준비 중입니다")
+                self.show_list()
             elif choice == 4:
                 print("준비 중입니다")
             elif choice == 5:
@@ -57,3 +57,10 @@ class QuizGame:
                 correct_choice = quiz.choices[quiz.answer - 1]
                 print(f"틀렸습니다. 정답은 {quiz.answer}번 ({correct_choice}) 이었습니다.")
         print(f"{len(self.quizzes)}문제 중 {score}문제 정답")
+    def show_list(self):
+        if len(self.quizzes) == 0:
+            print("등록된 퀴즈가 없습니다.")
+            return
+        print(f"총 {len(self.quizzes)}개")
+        for i, quiz in enumerate(self.quizzes):
+            print(f"{i + 1}. {quiz.question}")
