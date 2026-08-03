@@ -41,7 +41,7 @@ class QuizGame:
             elif choice == 3:
                 self.show_list()
             elif choice == 4:
-                print("준비 중입니다")
+                self.show_score()
             elif choice == 5:
                 print("게임을 종료합니다")
                 break
@@ -60,6 +60,10 @@ class QuizGame:
                 correct_choice = quiz.choices[quiz.answer - 1]
                 print(f"틀렸습니다. 정답은 {quiz.answer}번 ({correct_choice}) 이었습니다.")
         print(f"{len(self.quizzes)}문제 중 {score}문제 정답")
+        if self.best_score is None or score > self.best_score:
+            self.best_score = score
+            print("최고 점수가 갱신되었습니다!")
+        self.save()
     def show_list(self):
         if len(self.quizzes) == 0:
             print("등록된 퀴즈가 없습니다.")
@@ -88,7 +92,7 @@ class QuizGame:
     def save(self):
         data = {
             "quizzes": [q.to_dict() for q in self.quizzes],
-            "best_score": None,
+            "best_score": self.best_score,
         }
         with open("state.json", "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
@@ -107,3 +111,8 @@ class QuizGame:
         except json.JSONDecodeError:
             print("저장 파일이 손상되어 기본 퀴즈로 시작합니다.")
             return
+    def show_score(self):
+        if self.best_score is None:
+            print("아직 퀴즈를 푼 기록이 없습니다.")
+        else:
+            print(f"최고 점수: {self.best_score}")
