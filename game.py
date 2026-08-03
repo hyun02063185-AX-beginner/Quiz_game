@@ -32,7 +32,7 @@ class QuizGame:
             self.show_menu()
             choice = read_int("번호를 선택하세요: ", 1, 5)
             if choice == 1:
-                print("준비 중입니다")
+                self.play()
             elif choice == 2:
                 print("준비 중입니다")
             elif choice == 3:
@@ -42,3 +42,18 @@ class QuizGame:
             elif choice == 5:
                 print("게임을 종료합니다")
                 break
+    def play(self):
+        if len(self.quizzes) == 0:
+            print("등록된 퀴즈가 없습니다.")
+            return
+        score = 0
+        for i, quiz in enumerate(self.quizzes):
+            quiz.show(i + 1)
+            user_answer = read_int("답을 선택하세요: ", 1, 4)
+            if quiz.check(user_answer):
+                print("정답입니다!")
+                score += 1
+            else:
+                correct_choice = quiz.choices[quiz.answer - 1]
+                print(f"틀렸습니다. 정답은 {quiz.answer}번 ({correct_choice}) 이었습니다.")
+        print(f"{len(self.quizzes)}문제 중 {score}문제 정답")
