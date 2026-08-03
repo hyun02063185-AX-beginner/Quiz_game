@@ -34,7 +34,7 @@ class QuizGame:
             if choice == 1:
                 self.play()
             elif choice == 2:
-                print("준비 중입니다")
+                self.add_quiz()
             elif choice == 3:
                 self.show_list()
             elif choice == 4:
@@ -64,3 +64,20 @@ class QuizGame:
         print(f"총 {len(self.quizzes)}개")
         for i, quiz in enumerate(self.quizzes):
             print(f"{i + 1}. {quiz.question}")
+    def add_quiz(self):
+        question = input("문제를 입력하세요: ").strip()
+        if question == "":
+            print("문제가 비어 있어 추가를 취소합니다.")
+            return
+        choices = []
+        for i in range(4):
+            while True:
+                choice = input(f"{i + 1}번 선택지를 입력하세요: ").strip()
+                if choice == "":
+                    print("비어 있어요. 다시 입력해 주세요.")
+                    continue
+                choices.append(choice)
+                break
+        answer = read_int("정답 번호를 입력하세요 (1~4): ", 1, 4)
+        self.quizzes.append(Quiz(question, choices, answer))
+        print("퀴즈가 추가되었습니다.")
