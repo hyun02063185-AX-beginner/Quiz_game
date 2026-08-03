@@ -9,6 +9,12 @@ class Quiz:
             print(f"  {i + 1}) {self.choices[i]}")
     def check(self, user_answer):
         return user_answer == self.answer
+    def to_dict(self):
+        return {
+            "question": self.question,
+            "choices": self.choices,
+            "answer": self.answer,
+        }
 
 def default_quizzes():
     return [

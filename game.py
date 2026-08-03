@@ -1,3 +1,4 @@
+import json
 from quiz import Quiz, default_quizzes
 
 def read_int(prompt, low, high):
@@ -18,6 +19,8 @@ def read_int(prompt, low, high):
 class QuizGame:
     def __init__(self):
         self.quizzes = default_quizzes()
+        self.best_score = None
+        self.load()
     def show_menu(self):
         print("=" * 30)
         print("  아재 개그 퀴즈 게임")
@@ -81,3 +84,26 @@ class QuizGame:
         answer = read_int("정답 번호를 입력하세요 (1~4): ", 1, 4)
         self.quizzes.append(Quiz(question, choices, answer))
         print("퀴즈가 추가되었습니다.")
+        self.save()
+    def save(self):
+        data = {
+            "quizzes": [q.to_dict() for q in self.quizzes],
+            "best_score": None,
+        }
+        with open("state.json", "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+    def load(self):
+        try:
+            with open("state.json", "r", encoding="utf-8") as f:
+                data = json.load(f)
+            self.quizzes = [
+                Quiz(q["question"], q["choices"], q["answer"])
+                for q in data["quizzes"]
+            ]
+            self.best_score = data["best_score"]
+        except FileNotFoundError:
+            print("저장된 파일이 없어 기본 퀴즈로 시작합니다.")
+            return
+        except json.JSONDecodeError:
+            print("저장 파일이 손상되어 기본 퀴즈로 시작합니다.")
+            return
