@@ -3,13 +3,14 @@ class Quiz:
         self.question = question    # 문제 (문자열)
         self.choices = choices      # 선택지 4개 (리스트)
         self.answer = answer        # 정답 번호 (1~4)
-    def show(self, number):
+    def show(self, number):         # 퀴즈 출력 
         print(f"{number}. {self.question}")
         for i in range(len(self.choices)):
+            # i는 0부터, 화면 번호는 1부터라 i + 1
             print(f"  {i + 1}) {self.choices[i]}")
-    def check(self, user_answer):
+    def check(self, user_answer):   # 정답확인 
         return user_answer == self.answer
-    def to_dict(self):
+    def to_dict(self):              # json.dump() 가 변환할 수 있는 형태로 바꾸는 것
         return {
             "question": self.question,
             "choices": self.choices,

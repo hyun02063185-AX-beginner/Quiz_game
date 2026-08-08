@@ -46,11 +46,12 @@ class QuizGame:
                 print("게임을 종료합니다")
                 break
     def play(self):
-        if len(self.quizzes) == 0:
+        if len(self.quizzes) == 0:     #load()가 실패했을 때
             print("등록된 퀴즈가 없습니다.")
             return
         score = 0
         for i, quiz in enumerate(self.quizzes):
+        # for i in range(len(self.quizzes)): 와 같은 의미 enumerate 기능
             quiz.show(i + 1)
             user_answer = read_int("답을 선택하세요: ", 1, 4)
             if quiz.check(user_answer):
@@ -65,7 +66,7 @@ class QuizGame:
             print("최고 점수가 갱신되었습니다!")
         self.save()
     def show_list(self):
-        if len(self.quizzes) == 0:
+        if len(self.quizzes) == 0:      #load()가 실패했을 때
             print("등록된 퀴즈가 없습니다.")
             return
         print(f"총 {len(self.quizzes)}개")
@@ -91,6 +92,7 @@ class QuizGame:
         self.save()
     def save(self):
         data = {
+            # to_dict()로 json에 맞는 형태로 전환         
             "quizzes": [q.to_dict() for q in self.quizzes],
             "best_score": self.best_score,
         }
@@ -98,8 +100,13 @@ class QuizGame:
             json.dump(data, f, ensure_ascii=False, indent=2)
     def load(self):
         try:
+            # json.load가 파이썬 자료형으로 해석(파싱)
+            # 파일 맨 바깥이 무엇이냐에 따라 {} dict, []list  
             with open("state.json", "r", encoding="utf-8") as f:
-                data = json.load(f)
+                data = json.load(f)   
+            # 대괄호가 열려 있는 동안 파이썬은 줄바꿈을 무시합 세 줄은 문법적으로는 한줄
+            # 리스트 컴프리헨션이라는 문법
+            # [  만들어낼 것   for  꺼낸것  in  꺼낼대상  ]
             self.quizzes = [
                 Quiz(q["question"], q["choices"], q["answer"])
                 for q in data["quizzes"]
