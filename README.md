@@ -81,6 +81,7 @@ Quiz_game/
 ├── test_quiz.py     Quiz 클래스가 제대로 동작하는지 확인하는 파일입니다.
 ├── state.json       퀴즈와 최고 점수가 저장되는 파일입니다. (자동 생성, 저장소에는 포함되지 않음)
 ├── PROGRESS.md      5일간의 학습 기록입니다.
+├── docs/            README에 넣은 git 이력 화면 캡처입니다.
 ├── .gitignore
 └── README.md
 ```
@@ -176,10 +177,11 @@ Quiz_game/
 
 ### 커밋 이력
 
-총 **19개**의 커밋이 있습니다. (`git rev-list --count HEAD`)
+총 **20개**의 커밋이 있습니다. (`git rev-list --count HEAD`)
 
 ```
 $ git log --oneline
+d76b92d README에 git 커밋·브랜치·병합 이력 추가
 f1cfaaf Merge branch 'feature/comments'
 3ec0abe 코드 이해를 돕는 설명 주석 보강
 f992b46 README에 제작 기간 추가
@@ -206,22 +208,23 @@ f0b9009 메뉴 화면 출력 구현
 ### 브랜치와 병합 이력
 
 ```
-$ git log --graph --oneline --all
+$ git log --graph --oneline --all --decorate
+* d76b92d (HEAD -> main, origin/main, origin/HEAD) README에 git 커밋·브랜치·병합 이력 추가
 *   f1cfaaf Merge branch 'feature/comments'
 |\
-| * 3ec0abe 코드 이해를 돕는 설명 주석 보강
+| * 3ec0abe (origin/feature/comments, feature/comments) 코드 이해를 돕는 설명 주석 보강
 |/
 * f992b46 README에 제작 기간 추가
 * 009e877 5일간 학습 기록 정리
 * b82f910 README 작성
-* 43f5172 Ctrl+C 등 중단 상황에서 안전 종료 처리
+* 43f5172 (origin/feature/save) Ctrl+C 등 중단 상황에서 안전 종료 처리
 * 329460a 최고 점수 기록 및 확인 기능 구현
 * be9ae83 state.json 저장 및 불러오기 구현
-* 3d9ce2f 퀴즈 추가 기능 구현
+* 3d9ce2f (origin/feature/play) 퀴즈 추가 기능 구현
 * de1631f 퀴즈 목록 기능 구현
 * 774ba72 퀴즈 풀기 기능 구현
 * fb7f586 QuizGame 클래스로 메뉴 구조 정리
-* 533904a test_quiz.py 추가: Quiz 클래스 동작 확인
+* 533904a (origin/feature/quiz-class) test_quiz.py 추가: Quiz 클래스 동작 확인
 * 058028e 아재 개그 기본 퀴즈 6개 작성~
 * a7ef514 숫자 입력 검증 함수 read_int 추가
 * 2d9ff06 Day 1 학습 정리 추가
@@ -230,17 +233,20 @@ $ git log --graph --oneline --all
 * 12d80a8 저장소 초기 설정: gitignore, README 추가
 ```
 
-사용한 브랜치는 다음 4개이며, 모두 main에 병합되었습니다.
+괄호 안이 브랜치 이름입니다. 각 브랜치가 어느 커밋을 가리키는지 그래프에서 바로 확인할 수 있습니다.
 
-| 브랜치 | 작업 내용 | 마지막 커밋 |
-| --- | --- | --- |
-| `feature/quiz-class` | `Quiz` 클래스와 기본 퀴즈 데이터 (Day 3) | `533904a` |
-| `feature/play` | 퀴즈 풀기 · 목록 · 추가 기능 (Day 4) | `3d9ce2f` |
-| `feature/save` | `state.json` 저장/불러오기와 예외 처리 (Day 5) | `43f5172` |
-| `feature/comments` | 코드 설명 주석 보강 | `3ec0abe` |
+사용한 브랜치는 다음 4개이며, 모두 원격 저장소에 올라가 있고 main에 병합되었습니다.
+
+| 브랜치 | 작업 내용 | 마지막 커밋 | 병합 방식 |
+| --- | --- | --- | --- |
+| `feature/quiz-class` | `Quiz` 클래스와 기본 퀴즈 데이터 (Day 3) | `533904a` | fast-forward |
+| `feature/play` | 퀴즈 풀기 · 목록 · 추가 기능 (Day 4) | `3d9ce2f` | fast-forward |
+| `feature/save` | `state.json` 저장/불러오기와 예외 처리 (Day 5) | `43f5172` | fast-forward |
+| `feature/comments` | 코드 설명 주석 보강 | `3ec0abe` | `--no-ff` (병합 커밋 생성) |
 
 ```
 $ git branch -r --merged main
+  origin/feature/comments
   origin/feature/play
   origin/feature/quiz-class
   origin/feature/save
@@ -279,3 +285,16 @@ git merge --no-ff feature/comments    # 병합 커밋을 남기며 병합
 
 fast-forward 와 `--no-ff` 의 차이를 이번에 직접 확인했습니다.
 기록을 남겨야 하는 병합이라면 `--no-ff` 를 쓰는 편이 나중에 이력을 읽기 좋다는 것을 배웠습니다.
+
+### 실행 화면
+
+터미널에서 `git log --graph --oneline --all --decorate` 를 실행한 화면입니다.
+
+![git 그래프 출력](docs/git-graph.png)
+
+GitHub 저장소의 커밋 목록입니다.
+
+![GitHub 커밋 목록](docs/github-commits.png)
+
+> 위 로그 출력은 이 문서를 커밋하기 직전 기준입니다.
+> 문서를 갱신한 커밋이 뒤에 더해지므로 실제 커밋 수는 이보다 조금 많습니다.
