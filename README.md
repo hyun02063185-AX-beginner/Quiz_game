@@ -167,3 +167,115 @@ Quiz_game/
 각 단계의 학습 기록은 `PROGRESS.md` 에 정리되어 있습니다.
 
 제작 기간: 2026년 8월 (코디세이 미션 2, 5일 과제)
+
+## 형상 관리 (Git)
+
+원격 저장소: <https://github.com/hyun02063185-AX-beginner/Quiz_game>
+
+기능 단위로 브랜치를 나눠 작업하고 main에 병합하는 방식으로 진행했습니다.
+
+### 커밋 이력
+
+총 **19개**의 커밋이 있습니다. (`git rev-list --count HEAD`)
+
+```
+$ git log --oneline
+f1cfaaf Merge branch 'feature/comments'
+3ec0abe 코드 이해를 돕는 설명 주석 보강
+f992b46 README에 제작 기간 추가
+009e877 5일간 학습 기록 정리
+b82f910 README 작성
+43f5172 Ctrl+C 등 중단 상황에서 안전 종료 처리
+329460a 최고 점수 기록 및 확인 기능 구현
+be9ae83 state.json 저장 및 불러오기 구현
+3d9ce2f 퀴즈 추가 기능 구현
+de1631f 퀴즈 목록 기능 구현
+774ba72 퀴즈 풀기 기능 구현
+fb7f586 QuizGame 클래스로 메뉴 구조 정리
+533904a test_quiz.py 추가: Quiz 클래스 동작 확인
+058028e 아재 개그 기본 퀴즈 6개 작성~
+a7ef514 숫자 입력 검증 함수 read_int 추가
+2d9ff06 Day 1 학습 정리 추가
+560539d 메뉴 반복 및 종료 기능 구현
+f0b9009 메뉴 화면 출력 구현
+12d80a8 저장소 초기 설정: gitignore, README 추가
+```
+
+커밋 메시지는 "무엇을 했는지"가 드러나도록 기능 단위로 끊어서 작성했습니다.
+
+### 브랜치와 병합 이력
+
+```
+$ git log --graph --oneline --all
+*   f1cfaaf Merge branch 'feature/comments'
+|\
+| * 3ec0abe 코드 이해를 돕는 설명 주석 보강
+|/
+* f992b46 README에 제작 기간 추가
+* 009e877 5일간 학습 기록 정리
+* b82f910 README 작성
+* 43f5172 Ctrl+C 등 중단 상황에서 안전 종료 처리
+* 329460a 최고 점수 기록 및 확인 기능 구현
+* be9ae83 state.json 저장 및 불러오기 구현
+* 3d9ce2f 퀴즈 추가 기능 구현
+* de1631f 퀴즈 목록 기능 구현
+* 774ba72 퀴즈 풀기 기능 구현
+* fb7f586 QuizGame 클래스로 메뉴 구조 정리
+* 533904a test_quiz.py 추가: Quiz 클래스 동작 확인
+* 058028e 아재 개그 기본 퀴즈 6개 작성~
+* a7ef514 숫자 입력 검증 함수 read_int 추가
+* 2d9ff06 Day 1 학습 정리 추가
+* 560539d 메뉴 반복 및 종료 기능 구현
+* f0b9009 메뉴 화면 출력 구현
+* 12d80a8 저장소 초기 설정: gitignore, README 추가
+```
+
+사용한 브랜치는 다음 4개이며, 모두 main에 병합되었습니다.
+
+| 브랜치 | 작업 내용 | 마지막 커밋 |
+| --- | --- | --- |
+| `feature/quiz-class` | `Quiz` 클래스와 기본 퀴즈 데이터 (Day 3) | `533904a` |
+| `feature/play` | 퀴즈 풀기 · 목록 · 추가 기능 (Day 4) | `3d9ce2f` |
+| `feature/save` | `state.json` 저장/불러오기와 예외 처리 (Day 5) | `43f5172` |
+| `feature/comments` | 코드 설명 주석 보강 | `3ec0abe` |
+
+```
+$ git branch -r --merged main
+  origin/feature/play
+  origin/feature/quiz-class
+  origin/feature/save
+  origin/main
+```
+
+### 병합 커밋
+
+```
+$ git log --merges --pretty=format:"%h  %s"
+f1cfaaf  Merge branch 'feature/comments'
+```
+
+```
+commit f1cfaaf
+Merge: f992b46 3ec0abe
+
+    Merge branch 'feature/comments'
+
+    코드 설명 주석 보강 작업을 main에 병합
+```
+
+`feature/quiz-class`, `feature/play`, `feature/save` 는 main이 그동안 앞서간 커밋이 없어서
+git이 **fast-forward** 로 병합했습니다. 이 경우 브랜치 포인터만 앞으로 옮겨지기 때문에
+별도의 병합 커밋이 남지 않고, 그래프에도 갈라진 선이 보이지 않습니다.
+
+그래서 마지막 `feature/comments` 는 `--no-ff` 옵션을 붙여 병합 커밋을 남겼습니다.
+위 그래프에서 갈라졌다가 다시 합쳐지는 부분이 그 병합입니다.
+
+```bash
+git checkout -b feature/comments      # 브랜치 생성
+git commit -m "코드 이해를 돕는 설명 주석 보강"
+git checkout main
+git merge --no-ff feature/comments    # 병합 커밋을 남기며 병합
+```
+
+fast-forward 와 `--no-ff` 의 차이를 이번에 직접 확인했습니다.
+기록을 남겨야 하는 병합이라면 `--no-ff` 를 쓰는 편이 나중에 이력을 읽기 좋다는 것을 배웠습니다.
